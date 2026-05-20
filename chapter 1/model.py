@@ -9,7 +9,7 @@ class OutOfStock(Exception):
 
 
 def allocate(line: OrderLine, batches: List[Batch]) -> str: # a standalone function for domain service
-    batch = next(b for b in sorted(batches) if b.can_allocate(line))
+    batch = next(b for b in sorted(batches) if b.can_allocate(line)) # this is a generator, not a list comp
     batch.allocate(line)
     return batch.reference
 
@@ -55,7 +55,7 @@ class Batch:
 
     @property
     def allocated_quantity(self):
-        return sum(line.qty for line in self._allocations)
+        return sum(line.qty for line in self._allocations) # also a generator
 
     @property
     def available_quantity(self):
